@@ -1,0 +1,79 @@
+body {
+    margin: 0;
+    overflow-x: hidden;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+:root {
+    --bg-gradient: radial-gradient(circle at center, #f1f5f9 0%, #cbd5e1 100%);
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(0, 0, 0, 0.05);
+    --glass-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    --nav-bg: rgba(255, 255, 255, 0.85);
+}
+.dark {
+    --bg-gradient: radial-gradient(circle at center, #1e293b 0%, #000000 100%);
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow: none;
+    --nav-bg: rgba(15, 23, 42, 0.8);
+}
+#canvas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: -1;
+    background: var(--bg-gradient);
+    transition: background 0.5s ease;
+}
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    transition: all 0.3s ease;
+}
+.glass-nav {
+    background: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    transition: all 0.3s ease;
+}
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #e2e8f0;
+}
+.dark ::-webkit-scrollbar-track {
+    background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+    background: #38bdf8;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #0ea5e9;
+}
+.text-glow {
+    text-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+}
+html:not(.dark) .text-glow {
+    text-shadow: 0 0 10px rgba(14, 165, 233, 0.3);
+}
+.chat-enter {
+    animation: chatPopup 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+.chat-exit {
+    animation: chatClose 0.3s ease-in forwards;
+}
+@keyframes chatPopup {
+    0% { opacity: 0; transform: scale(0.5) translateY(20px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes chatClose {
+    0% { opacity: 1; transform: scale(1) translateY(0); }
+    100% { opacity: 0; transform: scale(0.9) translateY(20px); }
+}

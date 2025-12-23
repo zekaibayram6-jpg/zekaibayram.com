@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zekai Bayram | Teknoloji & Yazılım</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-sans antialiased text-slate-800 dark:text-white bg-slate-50 dark:bg-[#050505]">
+    <div id="canvas-container"></div>
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="flex-shrink-0 flex items-center cursor-pointer group">
+                    <svg class="h-10 w-10 mr-3 text-cyan-600 dark:text-cyan-500 group-hover:text-cyan-500 dark:group-hover:text-cyan-300 transition-all duration-700 ease-in-out transform group-hover:rotate-180 group-hover:scale-110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        <circle cx="12" cy="12" r="1.5" fill="currentColor" class="text-slate-800 dark:text-white group-hover:text-cyan-500 transition-colors"></circle>
+                    </svg>
+                    <span class="text-2xl font-bold tracking-tighter text-slate-800 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                        ZEKAI<span class="text-cyan-600 dark:text-cyan-500">.DEV</span>
+                    </span>
+                </a>
+                <div class="hidden md:flex items-center space-x-4">
+                    <div class="flex items-baseline space-x-8">
+                        <a href="index.html" class="text-cyan-600 dark:text-cyan-400 font-bold px-3 py-2 rounded-md text-sm transition-colors" data-i18n="nav.home">Ana Sayfa</a>
+                        <a href="hakkimda.html" class="text-slate-700 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 px-3 py-2 rounded-md text-sm font-medium transition-colors" data-i18n="nav.about">Hakkımda</a>
+                        <a href="yetenekler.html" class="text-slate-700 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 px-3 py-2 rounded-md text-sm font-medium transition-colors" data-i18n="nav.skills">Yetenekler</a>
+                        <a href="iletisim.html" class="bg-cyan-600 hover:bg-cyan-500 text-white px-4 py-2 rounded-full text-sm font-medium shadow-lg shadow-cyan-500/30" data-i18n="nav.contact">İletişim</a>
+                    </div>
+                    <button id="lang-toggle" class="ml-4 text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-cyan-600 border border-slate-300 dark:border-slate-700 px-2 py-1 rounded">TR</button>
+                    <button id="theme-toggle" class="ml-2 p-2 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-yellow-400 hover:bg-slate-300 dark:hover:bg-slate-700"><i class="fas fa-moon dark:hidden"></i><i class="fas fa-sun hidden dark:inline"></i></button>
+                </div>
+                <div class="-mr-2 flex md:hidden items-center gap-2">
+                     <button id="lang-toggle-mobile" class="text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-cyan-600 border border-slate-300 dark:border-slate-700 px-2 py-1 rounded">TR</button>
+                    <button id="theme-toggle-mobile" class="p-2 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-yellow-400 hover:bg-slate-300 dark:hover:bg-slate-700"><i class="fas fa-moon dark:hidden"></i><i class="fas fa-sun hidden dark:inline"></i></button>
+                    <button id="mobile-menu-btn" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-slate-700 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-gray-700 focus:outline-none"><i class="fas fa-bars text-xl"></i></button>
+                </div>
+            </div>
+        </div>
+        <div class="hidden md:hidden glass-panel" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="index.html" class="text-cyan-600 dark:text-cyan-400 font-bold block px-3 py-2 rounded-md text-base" data-i18n="nav.home">Ana Sayfa</a>
+                <a href="hakkimda.html" class="text-slate-700 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-white block px-3 py-2 rounded-md text-base font-medium" data-i18n="nav.about">Hakkımda</a>
+                <a href="yetenekler.html" class="text-slate-700 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-white block px-3 py-2 rounded-md text-base font-medium" data-i18n="nav.skills">Yetenekler</a>
+                <a href="iletisim.html" class="text-slate-700 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-white block px-3 py-2 rounded-md text-base font-medium" data-i18n="nav.contact">İletişim</a>
+            </div>
+        </div>
+    </nav>
+    <section id="home" class="relative h-screen flex items-center justify-center pt-20">
+        <div class="text-center px-4 z-10 animate-float">
+            <div class="mb-4 inline-block px-4 py-1 rounded-full glass-panel text-cyan-600 dark:text-cyan-400 text-sm font-semibold tracking-wide uppercase border-cyan-500/30 border" data-i18n="hero.badge">
+                Yazılım Geliştirici & Teknoloji Mimarı
+            </div>
+            <h1 class="text-6xl md:text-8xl font-extrabold mb-6 tracking-tight leading-tight text-slate-800 dark:text-white">
+                <span data-i18n="hero.greeting">Merhaba, Ben</span> <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-blue-600 text-glow">Zekai Bayram</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-xl text-slate-600 dark:text-gray-300 mb-10 font-light" data-i18n="hero.desc">
+                Dijital dünyada fikirleri kodlara, kodları ise yaşayan deneyimlere dönüştürüyorum. 
+                Modern web teknolojileri ve yapay zeka entegrasyonları üzerine uzmanım.
+            </p>
+            <div class="flex justify-center gap-4">
+                <a href="yetenekler.html" class="group relative px-8 py-3 rounded-full bg-slate-800 dark:bg-white text-white dark:text-slate-900 font-bold overflow-hidden transition-all hover:scale-105 shadow-xl">
+                    <span class="relative z-10" data-i18n="hero.btn.skills">Yeteneklerimi Gör</span>
+                    <div class="absolute inset-0 bg-cyan-500 dark:bg-cyan-400 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></div>
+                </a>
+                <a href="iletisim.html" class="px-8 py-3 rounded-full glass-panel border border-slate-300 dark:border-white/20 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-800 dark:text-white transition-all font-semibold" data-i18n="hero.btn.contact">
+                    Bana Ulaş
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-slate-400 dark:text-gray-500">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </div>
+    </section>
+    <div id="chat-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end font-sans">
+        <div id="chat-window" class="glass-panel w-80 max-w-[90vw] h-[500px] max-h-[80vh] rounded-2xl mb-4 hidden flex-col overflow-hidden transition-all duration-300 transform origin-bottom-right scale-95 opacity-0 border border-cyan-500/30 shadow-2xl">
+            <div class="bg-gradient-to-r from-cyan-600 to-blue-600 p-4 flex justify-between items-center text-white backdrop-blur-md shrink-0">
+                <div class="flex items-center gap-2">
+                    <div class="relative">
+                        <div class="w-2.5 h-2.5 rounded-full bg-green-400 shadow-lg shadow-green-400/50"></div>
+                        <div class="w-2.5 h-2.5 rounded-full bg-green-400 absolute top-0 left-0 animate-ping opacity-75"></div>
+                    </div>
+                    <div>
+                        <span class="font-bold block text-sm leading-tight">Zekai AI</span>
+                        <span class="text-[10px] text-cyan-100 opacity-90" data-i18n="chat.status">Çevrimiçi</span>
+                    </div>
+                </div>
+                <button onclick="toggleChat()" class="hover:bg-white/20 p-1 rounded-full transition-colors w-8 h-8 flex items-center justify-center"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-4 bg-slate-50/50 dark:bg-slate-900/50 scroll-smooth"></div>
+            <div class="p-3 bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-gray-800 shrink-0">
+                <div class="flex gap-2 items-center bg-slate-100 dark:bg-slate-800 rounded-full px-4 py-2 border border-transparent focus-within:border-cyan-500 transition-colors">
+                    <input type="text" id="chat-input" placeholder="Bir mesaj yaz..." class="w-full bg-transparent text-sm text-slate-800 dark:text-white placeholder-slate-500 focus:outline-none" onkeypress="handleEnter(event)" autocomplete="off">
+                    <button onclick="sendMessage()" class="text-cyan-600 dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-300 p-1.5 rounded-full hover:bg-cyan-100 dark:hover:bg-cyan-900/30 transition-all"><i class="fas fa-paper-plane text-lg"></i></button>
+                </div>
+            </div>
+        </div>
+        <button onclick="toggleChat()" class="w-14 h-14 rounded-full bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-lg shadow-cyan-500/40 hover:shadow-cyan-500/60 hover:scale-110 transition-all duration-300 flex items-center justify-center group relative z-50">
+            <span class="absolute -top-1 -right-1 w-3.5 h-3.5 bg-red-500 rounded-full border-2 border-white dark:border-slate-900 animate-pulse"></span>
+            <i class="fas fa-comment-dots text-2xl group-hover:hidden transition-all"></i>
+            <i class="fas fa-chevron-down text-xl hidden group-hover:block transition-all"></i>
+        </button>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
