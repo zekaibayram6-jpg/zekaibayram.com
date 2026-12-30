@@ -1,0 +1,19 @@
+name: RepoLens AI
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: repolens-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  readme:
+    if: github.ref_name == github.event.repository.default_branch && github.event.deleted != true
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: zekaibayram6-jpg/RepoLens-AI@9a3cbfb6111078c2300151364d0a84c8a8162fe1
+        with:
+          gemini-api-key: ${{ secrets.GEMINI_API_KEY }}
